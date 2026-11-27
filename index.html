@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171512">
+  <meta name="description" content="Niomi Cafe — coffee, comforting bites and good moments in Kathmandu.">
+  <title>Niomi Cafe | Coffee & Good Moments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#211d18;--cream:#f6f0e7;--muted:#786f64;--gold:#c69a5b;--dark:#171512;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    .topline{background:var(--dark);color:#e8dfd2;text-align:center;padding:9px 15px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+    header{position:absolute;z-index:5;top:39px;left:0;width:100%;padding:22px 7%;display:flex;align-items:center;justify-content:space-between;color:white}
+    .logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:1px;line-height:1}
+    .logo span{display:block;font:10px 'DM Sans',sans-serif;letter-spacing:4px;text-transform:uppercase;text-align:center;margin-top:7px}
+    nav{display:flex;gap:30px;align-items:center;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+    nav a{opacity:.9} nav a:hover{color:#e5bd83}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;background:var(--gold);color:#171512;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--gold);transition:.25s}
+    .nav-cta:hover,.btn:hover{background:transparent;color:var(--gold)}
+    .hero{min-height:740px;height:95vh;max-height:900px;position:relative;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(15,13,11,.82),rgba(15,13,11,.45) 55%,rgba(15,13,11,.1)),url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .hero-content{width:min(780px,86%);margin:60px 0 0 10%}
+    .eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#e1b779;margin-bottom:22px}
+    h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+    h1{font-size:clamp(54px,8vw,100px);line-height:1.02;max-width:750px;margin-bottom:24px}
+    h1 em{color:#e0b77d;font-weight:500}
+    .hero p{max-width:470px;color:#e8e1d8;font-size:16px;margin-bottom:34px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn-outline{background:transparent;color:white;border-color:rgba(255,255,255,.65)}
+    .btn-outline:hover{background:white;color:var(--dark);border-color:white}
+    .scroll-note{position:absolute;bottom:30px;left:10%;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#ddd}
+    .section{padding:105px 8%}
+    .intro{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+    .section-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a7783e;margin-bottom:16px}
+    h2{font-size:clamp(38px,5vw,60px);line-height:1.1;margin-bottom:22px}
+    .intro p,.section-lead{color:var(--muted);font-size:15px;max-width:510px}
+    .intro-image{height:490px;position:relative}
+    .intro-image img{width:100%;height:100%;object-fit:cover}
+    .image-stamp{position:absolute;bottom:-25px;left:-25px;background:var(--dark);color:white;padding:24px 28px;font-family:'Playfair Display',serif;font-size:23px}
+    .image-stamp small{display:block;font:10px 'DM Sans',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#d4ad78;margin-top:5px}
+    .menu-section{background:#e9dfd1}
+    .center{text-align:center}
+    .center .section-lead{margin:0 auto}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+    .menu-card{background:var(--cream);padding:13px 13px 24px}
+    .menu-card img{width:100%;height:220px;object-fit:cover;display:block;margin-bottom:20px}
+    .menu-card h3{font-size:25px;margin:0 12px 8px}
+    .menu-card p{font-size:13px;color:var(--muted);margin:0 12px}
+    .menu-note{font-size:11px;color:#8b6a45;margin-top:25px}
+    .moments{display:grid;grid-template-columns:1fr 1fr;min-height:550px;background:var(--dark);color:white}
+    .moments-photo{min-height:450px;background:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85') center/cover}
+    .moments-copy{padding:90px 12%;display:flex;flex-direction:column;justify-content:center}
+    .moments-copy p{color:#c7bfb4;max-width:440px;margin-bottom:28px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;margin-top:55px}
+    .feature{border-top:1px solid #cfc2af;padding-top:20px}
+    .feature b{font-family:'Playfair Display',serif;font-size:24px;font-weight:500}
+    .feature p{color:var(--muted);font-size:13px;margin-top:8px}
+    .visit{background:#e8dfd2;padding:95px 8%;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+    .visit-card{background:var(--cream);padding:38px}
+    .detail{padding:15px 0;border-bottom:1px solid #ddd2c3;font-size:14px}
+    .detail span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:5px}
+    .visit-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    footer{background:var(--dark);color:#c9c0b4;padding:38px 8%;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:11px;letter-spacing:1px}
+    footer .logo{color:white}
+    .float-wa{position:fixed;right:22px;bottom:22px;z-index:8;width:58px;height:58px;border-radius:50%;background:#25d366;color:white;display:grid;place-items:center;box-shadow:0 8px 25px #0004;font-size:25px;font-weight:bold}
+    @media(max-width:800px){
+      header{padding:18px 6%}nav{gap:14px;font-size:10px}nav a:not(.nav-cta){display:none}
+      .hero{min-height:680px;height:88vh}.hero-content{margin-left:7%}
+      .section{padding:75px 7%}.intro,.visit{grid-template-columns:1fr;gap:55px}
+      .intro-image{height:380px;margin-left:10px;margin-right:10px}
+      .menu-grid{grid-template-columns:1fr 1fr}.menu-card img{height:170px}
+      .moments{grid-template-columns:1fr}.moments-photo{min-height:330px}.moments-copy{padding:65px 8%}
+      .features{grid-template-columns:1fr;gap:24px}
+      footer{flex-direction:column;text-align:center}
+    }
+    @media(max-width:480px){.menu-grid{grid-template-columns:1fr}.menu-card img{height:230px}.hero p{font-size:14px}.nav-cta{padding:11px 13px;font-size:9px}.image-stamp{left:-8px}.visit-card{padding:25px}}
+  </style>
+</head>
+<body>
+  <div class="topline">A little pause, a better day · Kathmandu</div>
+  <header>
+    <a class="logo" href="#">NIOMI<span>coffee & moments</span></a>
+    <nav>
+      <a href="#story">Our story</a><a href="#menu">Menu</a><a href="#visit">Find us</a>
+      <a class="nav-cta" href="tel:+9779744435544">Call us</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Welcome to Niomi Cafe</div>
+        <h1>Good coffee.<br><em>Better moments.</em></h1>
+        <p>Your neighbourhood pause for a warm cup, a comforting bite and a little time to yourself.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#menu">Explore the menu</a>
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Niomi+Cafe+Suruchi+Marga+Kathmandu" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <div class="scroll-note">Scroll to discover &nbsp; ↓</div>
+    </section>
+
+    <section class="section intro" id="story">
+      <div>
+        <div class="section-tag">A place to slow down</div>
+        <h2>Made for your everyday little escapes.</h2>
+        <p>Some days call for a quick coffee. Others deserve a longer catch-up. At Niomi Cafe, make room for both. Drop by, settle in and enjoy a moment that feels just right.</p>
+      </div>
+      <div class="intro-image">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85" alt="Warm and welcoming cafe interior">
+        <div class="image-stamp">Stay a little.<small>Your table is waiting</small></div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="center">
+        <div class="section-tag">A few favourites</div>
+        <h2>Something for every mood.</h2>
+        <p class="section-lead">From your first sip to that one-more-bite moment, find a new favourite at Niomi.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85" alt="Freshly prepared coffee">
+          <h3>Coffee & brews</h3><p>Your comforting coffee break, made to savour.</p>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85" alt="Cafe drinks on a table">
+          <h3>Cool sips</h3><p>Refreshing picks for an easy-going afternoon.</p>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=85" alt="Fresh cafe baked treats">
+          <h3>Sweet treats</h3><p>A little something to make the moment sweeter.</p>
+        </article>
+      </div>
+      <p class="center menu-note">Menu categories shown for this website preview. Replace with Niomi Cafe's confirmed menu and prices.</p>
+    </section>
+
+    <section class="moments">
+      <div class="moments-photo" role="img" aria-label="Coffee being prepared"></div>
+      <div class="moments-copy">
+        <div class="section-tag">Your coffee moment</div>
+        <h2>Take a break. Make it a good one.</h2>
+        <p>Meet a friend, catch up over coffee or simply enjoy a change of scene. We'd love to welcome you.</p>
+        <div><a class="btn" href="tel:+9779744435544">Call Niomi Cafe</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="center">
+        <div class="section-tag">The Niomi feeling</div>
+        <h2>Little things. Lovely moments.</h2>
+      </div>
+      <div class="features">
+        <div class="feature"><b>Your neighbourhood cafe</b><p>A welcoming spot to make part of your routine.</p></div>
+        <div class="feature"><b>Catch-up worthy</b><p>Bring your people and make time for a proper conversation.</p></div>
+        <div class="feature"><b>Open today</b><p>Google listing currently shows the cafe open. Check before visiting for updated hours.</p></div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div>
+        <div class="section-tag">Come say hello</div>
+        <h2>Find your way to Niomi.</h2>
+        <p class="section-lead">We're on Suruchi Marga in Kathmandu. Give us a call or open directions before you head over.</p>
+      </div>
+      <div class="visit-card">
+        <div class="detail"><span>Address</span>M8PP+JGQ, Suruchi Marga, Kathmandu, Bagmati Province 44600, Nepal</div>
+        <div class="detail"><span>Phone</span><a href="tel:+9779744435544">+977 974-4435544</a></div>
+        <div class="detail"><span>Google rating</span>5.0 ★ · 7 reviews <small>(as shown on the linked Google listing)</small></div>
+        <div class="visit-actions">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Niomi+Cafe+Suruchi+Marga+Kathmandu" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn" href="https://wa.me/9779744435544" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#">NIOMI<span>coffee & moments</span></a>
+    <div>© <span id="year"></span> Niomi Cafe · Made for good moments</div>
+    <div>KATHMANDU, NEPAL</div>
+  </footer>
+  <a class="float-wa" href="https://wa.me/9779744435544" target="_blank" rel="noopener" aria-label="Chat with Niomi Cafe on WhatsApp">✆</a>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
